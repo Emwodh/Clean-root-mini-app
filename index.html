@@ -3,97 +3,100 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Study Grove</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-<script src="content.js" defer></script>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script><script src="content.js" defer></script>
 <style>
 :root{--bg:#f7f6f1;--card:#fff;--ink:#203029;--muted:#5d6961;--line:#e2e5dc;--green:#1f6b50;color-scheme:light}
 :root[data-theme=dark]{--bg:#101714;--card:#1a2520;--ink:#e8f1ea;--muted:#a9b8ae;--line:#2d3d35;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,"Noto Sans Ethiopic",sans-serif}
-.wrap{max-width:760px;margin:auto;padding:calc(16px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 16px 48px}
-header{display:flex;align-items:center;gap:8px}header a{margin-right:auto;font-weight:900;font-size:20px;color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px}
-.points{background:#ffc83d;color:#2b2100;border-radius:12px;padding:6px 11px;font-weight:900;font-size:14px}
-h1{line-height:1.2;font-weight:900;font-size:clamp(24px,6vw,34px)}p{margin:10px 0}
-.hero{background:var(--green);color:#fff;border-radius:22px;padding:6px 20px;margin:18px 0;box-shadow:0 6px 0 #134433}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;box-shadow:0 5px 0 #0003;text-decoration:none;color:inherit;background:var(--card)}
-.course{color:#1d2a25}.course b{display:block;font-size:21px;font-weight:900}
-.units{display:grid;gap:12px}
-.bar{height:8px;border-radius:9px;background:#0002;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}
-.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1;font-weight:900}
-.tabs [aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
-iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
-.opt{display:block;width:100%;text-align:left;margin:8px 0}
-.opt.right{background:#1f6b50;color:#fff}.opt.wrong{background:#b3352f;color:#fff}
-.back{margin-top:16px}:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
-</style></head>
-<body><div class="wrap">
-<header><a href="#">✳ Study Grove</a><span class="points" id="points"></span><button id="full" hidden aria-label="Toggle full screen">⛶</button></header>
-<main id="view"></main>
-</div>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,"Noto Sans Ethiopic",sans-serif}
+.wrap{max-width:860px;margin:auto;padding:calc(16px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 16px 110px}
+a{color:inherit;text-decoration:none}h1{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.2}h2{font-size:19px;font-weight:900;margin-top:26px}
+button,input{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px}button{cursor:pointer;font-weight:700}
+.hero{background:var(--green);color:#fff;border-radius:22px;padding:4px 20px 22px;box-shadow:0 6px 0 #134433}
+.gold{display:inline-block;background:#ffc83d;color:#2b2100;border:0;border-radius:12px;padding:10px 16px;font-weight:900}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;text-align:center}.stats b{display:block;font-size:24px}
+.card{display:block;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 0 var(--line);margin-bottom:12px}
+.course{color:#1d2a25;border:0;box-shadow:0 5px 0 #0003}.course b{display:block;font-size:21px}
+.bar{height:8px;border-radius:9px;background:#8884;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}.course .bar i{background:#1d2a25}
+.tabs{display:flex;gap:6px;margin:14px 0}.tabs button{flex:1;padding:6px 2px;font-size:14px}.on{background:var(--green);border-color:var(--green);color:#fff}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}.right{background:#1f6b50;color:#fff}.wrong{background:#b3352f;color:#fff}
+.formula{font-family:ui-monospace,monospace;font-size:17px;overflow-x:auto}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav a{flex:1;text-align:center;padding:9px;font-size:13px;font-weight:700;color:var(--muted)}nav a span{display:block;font-size:19px}nav a.cur{color:var(--ink);box-shadow:inset 0 3px var(--green)}
+:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+</style></head><body>
+<main class="wrap" id="view"></main>
+<nav><a href="#home"><span>⌂</span>Home</a><a href="#courses"><span>▤</span>Courses</a><a href="#practice"><span>✎</span>Practice</a><a href="#progress"><span>★</span>Progress</a></nav>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const $=id=>document.getElementById(id),tg=window.Telegram?.WebApp,inTg=Boolean(tg?.initData),root=document.documentElement;
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-let solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem('solved'))||[])}catch{}
-let tab='Video';
-const key=(u,i)=>u.id+':'+i;
-const progress=units=>{const all=units.flatMap(u=>u.questions.map((_,i)=>key(u,i)));return{total:all.length,done:all.filter(k=>solved.has(k)).length}};
-const bar=units=>{const {done,total}=progress(units),b=el('div','bar'),i=el('i');i.style.width=(total?done/total*100:0)+'%';b.append(i);return b};
-const points=()=>$('points').textContent='★ '+solved.size*10;
-const back=(href,text)=>{const b=el('button','back','← '+text);b.onclick=()=>location.hash=href;return b};
+const view=document.getElementById('view'),tg=window.Telegram?.WebApp,inTg=Boolean(tg?.initData);
+const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.flat());return e};
+let s={solved:[],saved:[],days:[],last:''};try{Object.assign(s,JSON.parse(localStorage.getItem('grove2')))}catch{}
+const save=()=>{try{localStorage.setItem('grove2',JSON.stringify(s))}catch{}};
+const units=COURSES.flatMap(c=>c.units.map(u=>({...u,course:c})));
+const count=list=>{const k=list.flatMap(u=>u.questions.map((_,i)=>u.id+':'+i));return[k.filter(x=>s.solved.includes(x)).length,k.length]};
+const bar=list=>{const[d,t]=count(list),i=h('i');i.style.width=(t?d/t*100:0)+'%';return h('div',{className:'bar'},i)};
+const day=(back=0)=>new Date(Date.now()-back*864e5).toLocaleDateString('en-CA');
+const streak=()=>{let n=0,b=s.days.includes(day())?0:1;while(s.days.includes(day(b++)))n++;return n};
+const unitCard=u=>{const[d,t]=count([u]);return h('a',{className:'card',href:'#unit/'+u.id},h('b',{},(s.saved.includes(u.id)?'☆ ':'')+u.title),h('div',{},u.course.name+', '+d+' of '+t+' solved'),bar([u]))};
+const courseGrid=()=>h('div',{className:'grid'},COURSES.map(c=>{const a=h('a',{className:'card course',href:'#courses/'+c.id},h('b',{},c.icon+' '+c.name),c.units.length+' units',bar(c.units));a.style.background=c.color;return a}));
 
-function videoPanel(u){
+function question(u,i,onFirst){
+ const q=u.questions[i],id=u.id+':'+i,msg=h('p',{ariaLive:'polite'});let tried=false;
+ const opts=q.options.map((o,n)=>h('button',{className:'opt',textContent:o,onclick(){
+  const ok=n===q.answer;this.classList.add(ok?'right':'wrong');msg.textContent=ok?'Correct. '+q.why:'Not yet. Try again.';
+  if(!tried){tried=true;onFirst?.(ok)}
+  if(ok){if(!s.solved.includes(id))s.solved.push(id);if(!s.days.includes(day()))s.days.push(day());save()}}}));
+ return h('div',{className:'card'},h('b',{},q.q),opts,msg);
+}
+function embed(u){
  const id=u.video.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
- if(!id)return[el('p','','The video for this unit is coming soon.')];
- const f=el('iframe');f.title=u.title;f.referrerPolicy='strict-origin-when-cross-origin';f.allow='encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
- f.src='https://www.youtube-nocookie.com/embed/'+id;
- const a=el('a','','Watch on YouTube');a.href=u.video;a.target='_blank';a.rel='noopener';return[f,a];
+ if(!id)return h('div',{className:'card'},'Video coming soon. Start with the notes.');
+ return h('iframe',{title:u.title,src:'https://www.youtube-nocookie.com/embed/'+id,referrerPolicy:'strict-origin-when-cross-origin',allow:'encrypted-media; fullscreen',allowFullscreen:true});
 }
-const notesPanel=u=>u.notes.length?u.notes.map(n=>el('p','',n)):[el('p','','Notes are coming soon.')];
-function questionPanel(u){
- if(!u.questions.length)return[el('p','','Questions are coming soon.')];
- return u.questions.map((q,i)=>{
-  const box=el('div'),msg=el('p');msg.setAttribute('aria-live','polite');box.append(el('p','',(i+1)+'. '+q.q));
-  q.options.forEach((o,n)=>{const b=el('button','opt'+(solved.has(key(u,i))&&n===q.answer?' right':''),o);
-   b.onclick=()=>{const ok=n===q.answer;b.classList.add(ok?'right':'wrong');msg.textContent=ok?'Correct!':'Not yet. Try again.';
-    if(ok){solved.add(key(u,i));try{localStorage.setItem('solved',JSON.stringify([...solved]))}catch{}points()}};box.append(b)});
-  box.append(msg);return box});
+function unitPage(u){
+ s.last=u.id;save();
+ const panel=h('div'),tabs=h('div',{className:'tabs'});
+ const views={Notes:()=>u.notes.map(n=>h('div',{className:'card'},n)),Video:()=>[embed(u)],
+  Formulas:()=>u.formulas.length?u.formulas.map(f=>h('div',{className:'card formula'},f)):[h('p',{},'No formulas in this unit.')],
+  Quiz:()=>u.questions.map((_,i)=>question(u,i))};
+ const show=n=>{panel.replaceChildren(...views[n]());[...tabs.children].forEach(b=>b.className=b.textContent===n?'on':'')};
+ tabs.append(...Object.keys(views).map(n=>h('button',{textContent:n,onclick:()=>show(n)})));
+ const mark=()=>s.saved.includes(u.id)?'★ Saved':'☆ Save unit';
+ const next=u.course.units[u.course.units.findIndex(x=>x.id===u.id)+1];
+ show('Notes');
+ return[h('a',{href:'#courses/'+u.course.id},'← '+u.course.name),h('h1',{},u.title),h('button',{textContent:mark(),onclick(){s.saved=s.saved.includes(u.id)?s.saved.filter(x=>x!==u.id):[...s.saved,u.id];save();this.textContent=mark()}}),tabs,panel,next?h('p',{},h('a',{className:'gold',href:'#unit/'+next.id},'Next unit →')):[]];
 }
-
-function render(){
- const [cid,uid]=location.hash.slice(1).split('/'),c=COURSES.find(x=>x.id===cid),u=c?.units.find(x=>x.id===uid),v=$('view');
- v.replaceChildren();points();
- if(!c){
-  const hero=el('div','hero');hero.append(el('h1','','Freshman Math and Physics'),el('p','','Watch, read, then test yourself.'));
-  const g=el('div','grid');
-  COURSES.forEach(x=>{const a=el('a','card course');a.href='#'+x.id;a.style.background=x.color;a.append(el('b','',x.icon+' '+x.name),el('span','',x.units.length+' units'),bar(x.units));g.append(a)});
-  v.append(hero,g);
- }else if(!u){
-  const list=el('div','units');
-  c.units.forEach((x,i)=>{const a=el('a','card');a.href='#'+c.id+'/'+x.id;const p=progress([x]);
-   a.append(el('b','','Unit '+(i+1)+': '+x.title),el('div','',p.total?p.done+' of '+p.total+' questions solved':'Coming soon'),bar([x]));list.append(a)});
-  v.append(back('','Home'),el('h1','',c.name),list);
- }else{
-  const tabs=el('div','tabs'),panel=el('div','panel');tabs.setAttribute('role','tablist');
-  const views={Video:videoPanel,Notes:notesPanel,Questions:questionPanel};
-  const show=name=>{tab=name;panel.replaceChildren(...views[name](u));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===name))};
-  Object.keys(views).forEach(n=>{const b=el('button','',n);b.setAttribute('role','tab');b.onclick=()=>show(n);tabs.append(b)});
-  v.append(back(c.id,c.name),el('h1','',u.title),tabs,panel);show(tab);
- }
- if(inTg)c?tg.BackButton.show():tg.BackButton.hide();
- scrollTo(0,0);
+function practice(out,list){
+ const pool=list.flatMap(u=>u.questions.map((_,i)=>[u,i])).sort(()=>Math.random()-.5).slice(0,5);let at=0,score=0;
+ const step=()=>{
+  if(at===pool.length){out.replaceChildren(h('div',{className:'card'},h('h2',{},score+' of '+pool.length+' right first time'),h('button',{textContent:'Try another set',onclick:()=>practice(out,list)})));return}
+  const next=h('button',{className:'gold',textContent:'Next →',hidden:true,onclick:()=>{at++;step()}});
+  out.replaceChildren(h('p',{},'Question '+(at+1)+' of '+pool.length),question(...pool[at],ok=>{if(ok)score++;next.hidden=false}),next)};
+ step();
 }
-function theme(){root.dataset.theme=(inTg?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
-theme();
-const useTg=inTg&&tg.isVersionAtLeast('8.0'),full=$('full');
-full.hidden=!(useTg||(!inTg&&root.requestFullscreen));
-full.onclick=()=>{if(useTg)tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen();else document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()};
-if(inTg){tg.ready();tg.expand();tg.onEvent('themeChanged',theme);
- tg.BackButton.onClick(()=>{const [c,u]=location.hash.slice(1).split('/');location.hash=u?c:''})}
-addEventListener('hashchange',()=>{tab='Video';render()});
-render();
+const pages={
+ home(){const last=units.find(u=>u.id===s.last)||units[0];return[
+  h('div',{className:'hero'},h('h1',{},'Freshman Math and Physics'),h('p',{},'Read, watch, then test yourself.'),h('a',{className:'gold',href:'#unit/'+last.id},(s.last?'Continue: ':'Start: ')+last.title)),
+  h('div',{className:'stats'},[[s.solved.length*10,'points'],[s.solved.length,'solved'],[streak(),'day streak']].map(([n,l])=>h('div',{className:'card'},h('b',{},String(n)),l))),
+  h('h2',{},'Courses'),courseGrid()]},
+ courses(cid){const list=h('div'),input=h('input',{type:'search',placeholder:'Search units, notes, formulas',ariaLabel:'Search'});input.style.width='100%';
+  const draw=()=>{const q=input.value.toLowerCase(),found=units.filter(u=>(!cid||u.course.id===cid)&&[u.title,...u.notes,...u.formulas].join(' ').toLowerCase().includes(q));list.replaceChildren(...(found.length?found.map(unitCard):[h('p',{},'Nothing found.')]))};
+  input.oninput=draw;draw();
+  return[h('h1',{},COURSES.find(c=>c.id===cid)?.name||'All courses'),h('div',{className:'row'},[['','All'],...COURSES.map(c=>[c.id,c.name])].map(([id,n])=>h('a',{className:'card',href:'#courses'+(id?'/'+id:'')},n))),input,h('div',{className:'row'}),list]},
+ practice(){const out=h('div');return[h('h1',{},'Practice'),h('p',{},'Five mixed questions.'),h('div',{className:'row'},[['Mixed',units],...COURSES.map(c=>[c.name,units.filter(u=>u.course.id===c.id)])].map(([n,l])=>h('button',{textContent:n,onclick:()=>practice(out,l)}))),out]},
+ progress(){const[d,t]=count(units),saved=units.filter(u=>s.saved.includes(u.id));return[
+  h('h1',{},'Your progress'),h('div',{className:'card'},d+' of '+t+' questions solved',bar(units)),
+  h('h2',{},'Saved units'),saved.length?saved.map(unitCard):h('p',{},'Save a unit to find it here.'),
+  h('h2',{},'By unit'),units.map(unitCard)]}
+};
+function route(){
+ const[page,arg]=location.hash.slice(1).split('/'),u=page==='unit'&&units.find(x=>x.id===arg),name=u?'courses':pages[page]?page:'home';
+ view.replaceChildren();view.append(...(u?unitPage(u):pages[name](arg)).flat());
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',a.hash==='#'+name));
+ if(inTg)name==='home'?tg.BackButton.hide():tg.BackButton.show();scrollTo(0,0);
+}
+const theme=()=>document.documentElement.dataset.theme=(inTg?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+theme();if(inTg){tg.ready();tg.expand();tg.onEvent('themeChanged',theme);tg.BackButton.onClick(()=>history.back())}
+addEventListener('hashchange',route);route();
 });
 </script></body></html>

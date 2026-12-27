@@ -1,28 +1,16 @@
-/* Edit only this file to add content.
-   video: paste your YouTube link.  notes: one string per paragraph.
-   questions: {q, options, answer}. answer is the position of the right option, starting at 0.
-   Keep unit ids unchanged, because saved progress uses them. */
-const unit = (id, title, more = {}) => ({id, title, video: "", notes: [], questions: [], ...more});
-
-const COURSES = [
- {id:"math", name:"Mathematics", icon:"∑", color:"#ffa987", units:[
-  unit("m1","Propositional logic and set theory",{
-   notes:["A proposition is a statement that is either true or false, but not both.",
-          "The implication p → q is false only when p is true and q is false."],
-   questions:[{q:"If p is true and q is false, what is p → q?",options:["True","False"],answer:1}]}),
-  unit("m2","Real and complex number systems"),
-  unit("m3","Functions"),
-  unit("m4","Analytic geometry")
- ]},
- {id:"physics", name:"Physics", icon:"⚛", color:"#7fd3f2", units:[
-  unit("p1","Preliminaries: units and vectors",{
-   notes:["A scalar has magnitude only. A vector has magnitude and direction."],
-   questions:[{q:"Which of these is a vector?",options:["Mass","Velocity","Time"],answer:1}]}),
-  unit("p2","Kinematics and dynamics"),
-  unit("p3","Fluid mechanics"),
-  unit("p4","Heat and thermodynamics"),
-  unit("p5","Oscillations, waves and optics"),
-  unit("p6","Electromagnetism and electronics"),
-  unit("p7","Cross-cutting applications of physics")
- ]}
-];
+/* video: paste a YouTube link. answer: position of the right option, starting at 0. Keep ids unchanged. */
+const unit=(id,title,notes,formulas,qs)=>({id,title,video:"",notes,formulas,questions:qs.map(([q,options,answer,why])=>({q,options,answer,why}))});
+const COURSES=[
+{id:"math",name:"Mathematics",icon:"∑",color:"#ffa987",units:[
+unit("m1","Propositional logic and set theory",["A proposition is a statement that is either true or false.","An implication is false only when the hypothesis is true and the conclusion is false.","A set with n elements has 2ⁿ subsets."],["p → q ≡ ¬p ∨ q","¬(p ∧ q) ≡ ¬p ∨ ¬q"],[["If p is true and q is false, p → q is:",["True","False"],1,"A true hypothesis cannot lead to a false conclusion."],["How many subsets does {a, b, c} have?",["6","8","3"],1,"2³ = 8."]]),
+unit("m2","Real and complex number systems",["Real numbers are either rational (a ratio of integers) or irrational.","A complex number is a + bi, where i² = −1."],["|a + bi| = √(a² + b²)","conjugate of a + bi is a − bi"],[["What is |3 + 4i|?",["5","7","25"],0,"√(9 + 16) = 5."],["Which number is irrational?",["0.75","√2","−4"],1,"√2 is not a ratio of integers."]]),
+unit("m3","Functions",["A function gives each input in its domain exactly one output.","A function has an inverse when it is one-to-one onto its range."],["(f ∘ g)(x) = f(g(x))"],[["Domain of √(x − 2)?",["x ≥ 2","x > 0","all real x"],0,"The value under the root cannot be negative."],["f(x) = 2x + 1 and g(x) = x². f(g(3)) = ?",["49","19","13"],1,"g(3) = 9, then f(9) = 19."]]),
+unit("m4","Analytic geometry",["Analytic geometry describes shapes with equations.","Lines, circles, parabolas, ellipses and hyperbolas each have a standard form."],["distance = √((x₂−x₁)² + (y₂−y₁)²)","circle: (x−h)² + (y−k)² = r²"],[["Distance from (0,0) to (6,8)?",["14","10","48"],1,"√(36 + 64) = 10."],["Center of (x−2)² + (y+3)² = 16?",["(−2, 3)","(2, −3)"],1,"Compare with (x−h)² + (y−k)²."]])]},
+{id:"physics",name:"Physics",icon:"⚛",color:"#7fd3f2",units:[
+unit("p1","Preliminaries: units and vectors",["A scalar has size only. A vector has size and direction.","SI base units include the metre, kilogram and second."],["|v| = √(vx² + vy²)","a · b = ab cos θ"],[["Magnitude of the vector (3, 4)?",["7","5","12"],1,"√(9 + 16) = 5."],["The dot product of perpendicular vectors is:",["0","1","ab"],0,"cos 90° = 0."]]),
+unit("p2","Kinematics and dynamics",["Kinematics describes motion. Dynamics explains it using forces.","The first two equations below need constant acceleration."],["v = u + at","s = ut + ½at²","F = ma","KE = ½mv²"],[["From rest, a = 2 m/s² for 5 s. Final speed?",["10 m/s","7 m/s","25 m/s"],0,"v = 0 + 2×5."],["Kinetic energy of 2 kg at 3 m/s?",["6 J","9 J","18 J"],1,"½×2×9 = 9 J."]]),
+unit("p3","Fluid mechanics",["Pressure in a still fluid increases with depth.","The buoyant force equals the weight of the displaced fluid."],["P = P₀ + ρgh","A₁v₁ = A₂v₂"],[["A pipe's area halves. The flow speed (incompressible):",["halves","doubles","stays the same"],1,"A×v is constant."],["A 600 kg/m³ block floats in water. Fraction submerged?",["40%","60%","100%"],1,"600 ÷ 1000."]]),
+unit("p4","Heat and thermodynamics",["Heat is energy transferred because of a temperature difference.","The first law is conservation of energy. W here is work done by the system."],["Q = mcΔT","ΔU = Q − W","K = °C + 273.15"],[["A gas gains 500 J of heat and does 200 J of work. ΔU?",["700 J","300 J","−300 J"],1,"500 − 200."],["27 °C in kelvin is about:",["300 K","246 K"],0,"27 + 273.15."]]),
+unit("p5","Oscillations, waves and optics",["In simple harmonic motion the restoring force is proportional to displacement.","Waves carry energy without carrying matter along."],["T = 2π√(m/k)","v = fλ","1/f = 1/dₒ + 1/dᵢ"],[["f = 50 Hz and λ = 4 m. Wave speed?",["12.5 m/s","200 m/s","54 m/s"],1,"50 × 4."],["Converging lens, f = 10 cm, object at 30 cm. Image distance?",["15 cm","20 cm","40 cm"],0,"1/10 − 1/30 = 1/15."]]),
+unit("p6","Electromagnetism and electronics",["Like charges repel and unlike charges attract.","A moving charge or current produces a magnetic field."],["F = kq₁q₂/r²","V = IR","P = IV"],[["6 Ω and 3 Ω in parallel give:",["9 Ω","2 Ω","4.5 Ω"],1,"(6×3)/(6+3) = 2."],["Power at 12 V and 2 A?",["6 W","24 W"],1,"P = IV."]]),
+unit("p7","Cross-cutting applications of physics",["Physics is used in medicine, agriculture, archaeology, industry and power generation."],[],[["Medical ultrasound uses:",["X-rays","sound waves","radio waves"],1,"It images with high-frequency sound."],["Which isotope is used to date old organic material?",["Carbon-14","Carbon-12"],0,"It decays at a known rate."]])]}];
