@@ -1,91 +1,99 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Grove</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-<script src="topics.js" defer></script>
-<title>Study Grove | Learning library</title>
+<script src="content.js" defer></script>
 <style>
-:root{--ink:#24352f;--muted:#748078;--green:#286550;--mint:#e8f1e9;--cream:#f7f6f0;--line:#e7e9e2;--coral:#e58868;--blue:#dcebf0;--yellow:#f5e8bd}*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer}.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{padding:28px 20px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;gap:10px;align-items:center;font-weight:750;font-size:18px;letter-spacing:-.4px}.logo{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:19px}.subbrand{font-size:11px;color:var(--muted);margin:5px 0 36px 44px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#a0aaa2;font-weight:700;margin:0 0 11px 12px}.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#68756d;font-size:13px;margin:2px 0}.nav.active{background:var(--mint);color:var(--green);font-weight:650}.nav .ico{width:18px;text-align:center;font-size:16px}.grade-list{padding:0 12px 0 42px;display:grid;gap:8px;margin:8px 0 28px}.grade{background:none;border:0;text-align:left;color:#79847d;padding:6px 0;font-size:12px}.grade:hover,.grade.sel{color:var(--green);font-weight:700}.side-bottom{margin-top:auto;border-radius:15px;background:#f6f7f2;padding:14px;font-size:12px;color:#66736a;line-height:1.5}.side-bottom b{display:block;color:var(--ink);margin-bottom:4px}.main{max-width:1200px;width:100%;padding:30px 5vw 60px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.crumb{font-size:12px;color:var(--muted)}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f4dfcf;color:#90563e;font-size:13px;font-weight:700}.hero{background:#dcebe3;border-radius:23px;padding:31px 36px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;min-height:210px;position:relative}.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:#648273;font-weight:750}.hero h1{font-family:Georgia,serif;font-size:clamp(27px,3vw,39px);font-weight:500;letter-spacing:-1px;margin:13px 0 8px}.hero p{margin:0;color:#5c7064;font-size:13px}.hero-art{width:180px;height:150px;position:relative;flex-shrink:0;margin-right:12px}.sun{position:absolute;width:92px;height:92px;background:#f4d996;border-radius:50%;right:31px;top:3px}.book{position:absolute;width:77px;height:96px;border-radius:5px 10px 10px 5px;background:#e58868;right:69px;top:43px;transform:rotate(-10deg);box-shadow:8px 8px 0 #bd6c53}.book:after{content:'✦';color:white;font-size:31px;position:absolute;top:26px;left:24px}.leaf{position:absolute;right:4px;bottom:0;font-size:46px;color:#286550;transform:rotate(18deg)}.section-head{display:flex;justify-content:space-between;align-items:end;margin:31px 0 15px}.section-head h2{margin:0;font-size:18px;letter-spacing:-.4px}.section-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}.filter{padding:9px 12px;border:1px solid var(--line);background:white;border-radius:10px;font-size:12px;color:var(--ink)}.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.subject{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;min-height:112px;transition:.18s;cursor:pointer}.subject:hover,.subject.on{border-color:#93b5a1;transform:translateY(-2px);box-shadow:0 5px 15px #254e3910}.subject-ico{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-size:17px;margin-bottom:12px}.subject b{font-size:13px;display:block}.subject small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.math{background:#f9e9dd}.science{background:#dcebf0}.reading{background:#f5e8bd}.history{background:#e9e2f3}.library-head{display:flex;justify-content:space-between;align-items:center;margin:29px 0 14px}.library-head h2{font-size:18px;margin:0}.search{width:210px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:12px;outline:none}.search:focus{border-color:#8aa998}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;transition:.18s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #254e3910}.cover{height:112px;padding:16px;position:relative;overflow:hidden}.cover.mathc{background:#f2dfd2}.cover.sciencec{background:#dcebf0}.cover.readc{background:#f4e9c9}.cover.histc{background:#e9e2f3}.cover .tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:750;opacity:.7}.cover .big{position:absolute;right:17px;bottom:-13px;font-family:Georgia,serif;font-size:83px;opacity:.25}.cover .shape{position:absolute;right:27px;top:19px;font-size:44px;opacity:.7}.cardbody{padding:14px 15px 15px}.cardbody h3{font-size:14px;margin:0 0 6px;letter-spacing:-.2px}.cardbody p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.meta{display:flex;gap:9px;align-items:center;margin-top:13px;font-size:10px;color:#748078}.pill{background:#eff3ed;border-radius:20px;padding:4px 8px;color:#50715e}.empty{grid-column:1/-1;padding:30px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px}.modal-bg{position:fixed;inset:0;background:#14251eb8;display:none;place-items:center;padding:20px;z-index:3}.modal-bg.show{display:grid}.modal{width:min(540px,100%);background:#fff;border-radius:19px;padding:24px;box-shadow:0 25px 80px #0003}.modal-top{display:flex;justify-content:space-between;align-items:start}.modal h2{margin:0 0 5px;font-family:Georgia,serif;font-weight:500;font-size:25px}.close{border:0;background:#f1f3ef;border-radius:9px;width:32px;height:32px;color:#536157;font-size:18px}.modal .info{font-size:11px;color:var(--muted)}.lesson{background:#f7f7f2;border-radius:12px;padding:16px;margin:18px 0;font-size:13px;line-height:1.7;color:#4c5e53}.lesson h3{font-size:13px;color:var(--ink);margin:0 0 8px}.lesson ul{padding-left:19px;margin:6px 0}.start{border:0;border-radius:10px;background:var(--green);color:white;padding:10px 14px;font-size:12px;font-weight:650}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#24352f;color:white;padding:10px 15px;border-radius:10px;font-size:12px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){.layout{grid-template-columns:190px 1fr}.subjects{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.main{padding:24px}}@media(max-width:600px){.layout{display:block}.side{padding:12px 16px;border-right:0;border-bottom:1px solid var(--line);display:block}.subbrand,.navlabel,.nav,.grade-list,.side-bottom{display:none}.brand{font-size:16px}.main{padding:18px 16px 40px}.top{margin-bottom:17px}.hero{padding:24px;min-height:185px}.hero-art{transform:scale(.72);transform-origin:right center;margin-left:-50px}.hero p{max-width:235px}.subjects{gap:9px}.subject{min-height:103px;padding:12px}.cards{grid-template-columns:1fr}.cover{height:100px}.search{width:145px}.section-head{align-items:center}}
-button,input,select{color:inherit}.nav,.subject,.card{width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit}.nav{font-size:13px;color:#56635b}.nav.active{background:var(--mint);color:var(--green)}.subject,.card{background:#fff;border:1px solid var(--line);display:block;padding:16px}.card{padding:0}.cardbody h3,.cardbody p,.cardbody .meta,.cover .tag{display:block}.cardbody .meta{display:flex}:focus-visible{outline:3px solid var(--green);outline-offset:2px}:root{--muted:#5d6961}.navlabel{color:#6d786f}.subject small,.meta,.cover .tag,.modal .info{font-size:12px}.cardbody p,.section-head p,.crumb{font-size:13px}.lesson summary{cursor:pointer;margin-top:10px;font-weight:700}.actions{display:flex;gap:8px}.secondary{background:var(--mint);color:var(--green)}.modal{max-height:90vh;overflow:auto}@media(max-width:600px){.side .nav{display:inline-flex;width:auto;padding:8px 10px;margin-top:8px}.search{width:145px;font-size:16px}}
-.bar{display:block;height:6px;border-radius:9px;background:#25654022;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--green);transition:width .3s}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.hero .bar{max-width:260px;height:9px}.hero .start{margin-top:16px;min-height:42px}.hero h1{margin-top:0}.subject{border-radius:18px}.card{border-radius:18px}.next{width:100%;margin-top:10px}.start{min-height:42px}
-@media(max-width:600px){.side .navlabel{display:none}.side .nav{position:fixed;bottom:0;width:33.34%;margin:0;border-radius:0;background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);font-size:12px;z-index:2}.side .nav:nth-of-type(1){left:0}.side .nav:nth-of-type(2){left:33.33%}.side .nav:nth-of-type(3){left:66.66%}.side .nav.active{background:var(--mint)}.main{padding-bottom:90px}.hero-art{display:none}.toast{bottom:80px}}
-:root[data-theme=dark]{--ink:#e8f1ea;--muted:#a9b8ae;--green:#7fd0ab;--mint:#203b30;--cream:#101714;--line:#2b3a33;color-scheme:dark}
-[data-theme=dark] :is(.side,.side .nav,.subject,.card,.modal,.search,.filter,.empty){background:#18221e}[data-theme=dark] .side .nav.active{background:var(--mint)}[data-theme=dark] :is(.hero,.lesson,.side-bottom,.close){background:#1f2e27}[data-theme=dark] .hero :is(p,.eyebrow),[data-theme=dark] :is(.lesson,.nav,.grade){color:var(--muted)}[data-theme=dark] :is(.nav.active,.grade.sel,.close){color:var(--green)}[data-theme=dark] :is(.cover,.subject-ico,.logo){color:#14251e}[data-theme=dark] .start:not(.secondary){color:#10201a}
-</style>
-</head>
-<body>
-<div class="layout">
-<aside class="side"><div class="brand"><span class="logo">✳</span> Study Grove</div><div class="subbrand">your learning library</div><div class="navlabel">LEARN</div><button class="nav active" data-view="home"><span class="ico">⌂</span> Overview</button><button class="nav" data-view="library"><span class="ico">▤</span> My library</button><button class="nav" data-view="saved"><span class="ico">☆</span> Saved for later</button><div class="navlabel" style="margin-top:25px">YOUR GRADE</div><div class="grade-list" id="grades"></div><div class="side-bottom"><b>A little progress adds up 🌱</b>Pick a topic and learn at your own pace.</div></aside>
-<main class="main"><div class="top"><div class="crumb">Learning space <span style="padding:0 7px">/</span> Overview</div><div class="avatar" id="avatar" aria-label="Current grade"></div></div><section class="hero"><div><h1 id="hero-title"></h1><p id="hero-text"></p><span class="bar"><i id="hero-bar"></i></span><button class="start" id="continue"></button></div><div class="hero-art"><div class="sun"></div><div class="book"></div><div class="leaf">♧</div></div></section>
-<div class="section-head"><div><h2>Choose a subject</h2><p>Showing learning paths for <b id="grade-label">Grade 6</b></p></div><select class="filter" id="grade-select" aria-label="Choose grade"></select></div>
-<div class="subjects" id="subjects"></div>
-<div class="library-head"><h2 id="library-title">Popular in Grade 6</h2><input class="search" id="search" type="search" placeholder="⌕  Search" aria-label="Search lessons"></div>
-<div class="cards" id="cards"></div></main></div>
-<div class="modal-bg" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><div><h2 id="modal-title"></h2><div class="info" id="modal-info"></div></div><button class="close" id="close" aria-label="Close">×</button></div><div class="lesson" id="lesson"></div><div class="actions"><button class="start secondary" id="save"></button><button class="start" id="done"></button></div><button class="start secondary next" id="next">Next lesson</button></div></div><div class="toast" id="toast"></div>
+:root{--bg:#f7f6f1;--card:#fff;--ink:#203029;--muted:#5d6961;--line:#e2e5dc;--green:#1f6b50;color-scheme:light}
+:root[data-theme=dark]{--bg:#101714;--card:#1a2520;--ink:#e8f1ea;--muted:#a9b8ae;--line:#2d3d35;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,"Noto Sans Ethiopic",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:calc(16px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 16px 48px}
+header{display:flex;align-items:center;gap:8px}header a{margin-right:auto;font-weight:900;font-size:20px;color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px}
+.points{background:#ffc83d;color:#2b2100;border-radius:12px;padding:6px 11px;font-weight:900;font-size:14px}
+h1{line-height:1.2;font-weight:900;font-size:clamp(24px,6vw,34px)}p{margin:10px 0}
+.hero{background:var(--green);color:#fff;border-radius:22px;padding:6px 20px;margin:18px 0;box-shadow:0 6px 0 #134433}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;box-shadow:0 5px 0 #0003;text-decoration:none;color:inherit;background:var(--card)}
+.course{color:#1d2a25}.course b{display:block;font-size:21px;font-weight:900}
+.units{display:grid;gap:12px}
+.bar{height:8px;border-radius:9px;background:#0002;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1;font-weight:900}
+.tabs [aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.right{background:#1f6b50;color:#fff}.opt.wrong{background:#b3352f;color:#fff}
+.back{margin-top:16px}:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+</style></head>
+<body><div class="wrap">
+<header><a href="#">✳ Study Grove</a><span class="points" id="points"></span><button id="full" hidden aria-label="Toggle full screen">⛶</button></header>
+<main id="view"></main>
+</div>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),tg=window.Telegram?.WebApp,inTg=Boolean(tg?.initData);
-const STYLE={'Mathematics':['∑','math','mathc'],'Math':['∑','math','mathc'],'Science':['⚗','science','sciencec'],'English':['✎','reading','readc'],'Social Studies':['◷','history','histc']};
-const look=s=>STYLE[s]||['✦','math','mathc'];
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let grade=load('grade',9),subject='All',view='home',current,opener;
-const saved=new Set(load('saved',[])),done=new Set(load('done',[]));
-if(inTg){tg.ready();tg.expand()}
-function theme(){const m=matchMedia('(prefers-color-scheme: dark)');document.documentElement.dataset.theme=(inTg?tg.colorScheme==='dark':m.matches)?'dark':'light'}
-theme();if(inTg)tg.onEvent('themeChanged',theme);
-const bar=(n,total)=>{const b=el('span','bar'),i=el('i');i.style.display='block';i.style.width=(total?n/total*100:0)+'%';b.append(i);return b};
-const nextUp=()=>TOPICS.filter(t=>t.grades.includes(grade)&&!done.has(t.id));
+const $=id=>document.getElementById(id),tg=window.Telegram?.WebApp,inTg=Boolean(tg?.initData),root=document.documentElement;
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-function setGrade(g){grade=g;subject='All';store('grade',g);render()}
-for(let g=5;g<=12;g++){$('grade-select').add(new Option('Grade '+g,g));const b=el('button','grade','Grade '+g);b.dataset.g=g;b.onclick=()=>setGrade(g);$('grades').append(b)}
-$('grade-select').onchange=e=>setGrade(Number(e.target.value));
-all('.nav').forEach(b=>b.onclick=()=>{view=b.dataset.view;subject='All';render()});
-function render(){
- all('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
- all('.grade').forEach(b=>b.classList.toggle('sel',Number(b.dataset.g)===grade));
- $('grade-select').value=grade;$('grade-label').textContent='Grade '+grade;$('avatar').textContent='G'+grade;
- const inGrade=TOPICS.filter(t=>t.grades.includes(grade));
- $('subjects').replaceChildren(...[...new Set(inGrade.map(t=>t.subject))].map(s=>{
-  const [icon,cls]=look(s),n=inGrade.filter(t=>t.subject===s).length;
-  const b=el('button','subject'+(s===subject?' on':''));b.setAttribute('aria-pressed',s===subject);
-  const k=inGrade.filter(t=>t.subject===s&&done.has(t.id)).length;
-  b.append(el('span','subject-ico '+cls,icon),el('b','',s),el('small','',k+' of '+n+' done'),bar(k,n));
-  b.onclick=()=>{subject=subject===s?'All':s;view='home';render()};return b}));
- const left=nextUp(),total=inGrade.length,did=total-left.length;
- $('hero-title').textContent=!did?'Start with one lesson.':left.length?'Keep going.':'All done for Grade '+grade+'.';
- $('hero-text').textContent=did+' of '+total+' lessons done';
- $('hero-bar').style.width=(total?did/total*100:0)+'%';
- $('continue').hidden=!left.length;if(left.length){$('continue').textContent=(did?'Continue: ':'Start: ')+left[0].title;$('continue').onclick=()=>openTopic(left[0])}
- const pool=view==='home'?inGrade:TOPICS.filter(t=>saved.has(t.id)||(view==='library'&&done.has(t.id)));
- const q=$('search').value.trim().toLowerCase();
- const list=pool.filter(t=>(subject==='All'||t.subject===subject)&&(t.title+' '+t.subject+' '+t.body).toLowerCase().includes(q));
- $('library-title').textContent=view==='saved'?'Saved for later':view==='library'?'My library':(subject==='All'?'Lessons':subject)+' in Grade '+grade;
- $('cards').replaceChildren(...list.map(t=>{
-  const [icon,,cover]=look(t.subject),c=el('button','card'),top=el('span','cover '+cover),body=el('span','cardbody'),meta=el('span','meta');
-  top.style.display='block';body.style.display='block';
-  top.append(el('span','tag',t.subject),el('span','shape','✦'),el('span','big',icon));
-  meta.append(el('span','pill',done.has(t.id)?'✓ Done':'Quick lesson'));if(saved.has(t.id))meta.append(el('span','','☆ Saved'));
-  body.append(el('h3','',t.title),el('p','',t.body.split('. ')[0].replace(/\.$/,'')+'.'),meta);
-  c.append(top,body);c.onclick=()=>openTopic(t);return c}));
- if(!list.length)$('cards').append(el('div','empty',q?'No lessons match that search.':view==='home'?'No lessons for this grade yet.':'Nothing here yet. Open a lesson and save it or mark it done.'));
+let solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem('solved'))||[])}catch{}
+let tab='Video';
+const key=(u,i)=>u.id+':'+i;
+const progress=units=>{const all=units.flatMap(u=>u.questions.map((_,i)=>key(u,i)));return{total:all.length,done:all.filter(k=>solved.has(k)).length}};
+const bar=units=>{const {done,total}=progress(units),b=el('div','bar'),i=el('i');i.style.width=(total?done/total*100:0)+'%';b.append(i);return b};
+const points=()=>$('points').textContent='★ '+solved.size*10;
+const back=(href,text)=>{const b=el('button','back','← '+text);b.onclick=()=>location.hash=href;return b};
+
+function videoPanel(u){
+ const id=u.video.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
+ if(!id)return[el('p','','The video for this unit is coming soon.')];
+ const f=el('iframe');f.title=u.title;f.referrerPolicy='strict-origin-when-cross-origin';f.allow='encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+ f.src='https://www.youtube-nocookie.com/embed/'+id;
+ const a=el('a','','Watch on YouTube');a.href=u.video;a.target='_blank';a.rel='noopener';return[f,a];
 }
-function labels(){$('save').textContent=saved.has(current.id)?'Remove from saved':'Save for later';$('done').textContent=done.has(current.id)?'Mark as not done':'Mark as done'}
-function openTopic(t){
- if(!$('modal').classList.contains('show'))opener=document.activeElement;
- current=t;$('next').hidden=!nextUp().some(x=>x.id!==t.id);
- $('modal-title').textContent=t.title;$('modal-info').textContent=t.subject+', Grade '+t.grades.join(', ');
- const d=el('details');d.append(el('summary','','Show answer'),el('p','',t.a));
- $('lesson').replaceChildren(el('p','',t.body),el('h3','','Try it'),el('p','',t.q),d);
- labels();$('modal').classList.add('show');$('close').focus();if(inTg)tg.BackButton.show()}
-function closeModal(){$('modal').classList.remove('show');if(inTg)tg.BackButton.hide();opener?.focus()}
-function toggle(set,key){set.has(current.id)?set.delete(current.id):set.add(current.id);store(key,[...set]);labels();$('next').hidden=!nextUp().some(x=>x.id!==current.id);render()}
-$('close').onclick=closeModal;$('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-if(inTg)tg.BackButton.onClick(closeModal);
-$('save').onclick=()=>toggle(saved,'saved');$('done').onclick=()=>toggle(done,'done');
-$('search').oninput=render;
-$('next').onclick=()=>{const l=nextUp().filter(x=>x.id!==current.id);if(l.length)openTopic(l[0])};
+const notesPanel=u=>u.notes.length?u.notes.map(n=>el('p','',n)):[el('p','','Notes are coming soon.')];
+function questionPanel(u){
+ if(!u.questions.length)return[el('p','','Questions are coming soon.')];
+ return u.questions.map((q,i)=>{
+  const box=el('div'),msg=el('p');msg.setAttribute('aria-live','polite');box.append(el('p','',(i+1)+'. '+q.q));
+  q.options.forEach((o,n)=>{const b=el('button','opt'+(solved.has(key(u,i))&&n===q.answer?' right':''),o);
+   b.onclick=()=>{const ok=n===q.answer;b.classList.add(ok?'right':'wrong');msg.textContent=ok?'Correct!':'Not yet. Try again.';
+    if(ok){solved.add(key(u,i));try{localStorage.setItem('solved',JSON.stringify([...solved]))}catch{}points()}};box.append(b)});
+  box.append(msg);return box});
+}
+
+function render(){
+ const [cid,uid]=location.hash.slice(1).split('/'),c=COURSES.find(x=>x.id===cid),u=c?.units.find(x=>x.id===uid),v=$('view');
+ v.replaceChildren();points();
+ if(!c){
+  const hero=el('div','hero');hero.append(el('h1','','Freshman Math and Physics'),el('p','','Watch, read, then test yourself.'));
+  const g=el('div','grid');
+  COURSES.forEach(x=>{const a=el('a','card course');a.href='#'+x.id;a.style.background=x.color;a.append(el('b','',x.icon+' '+x.name),el('span','',x.units.length+' units'),bar(x.units));g.append(a)});
+  v.append(hero,g);
+ }else if(!u){
+  const list=el('div','units');
+  c.units.forEach((x,i)=>{const a=el('a','card');a.href='#'+c.id+'/'+x.id;const p=progress([x]);
+   a.append(el('b','','Unit '+(i+1)+': '+x.title),el('div','',p.total?p.done+' of '+p.total+' questions solved':'Coming soon'),bar([x]));list.append(a)});
+  v.append(back('','Home'),el('h1','',c.name),list);
+ }else{
+  const tabs=el('div','tabs'),panel=el('div','panel');tabs.setAttribute('role','tablist');
+  const views={Video:videoPanel,Notes:notesPanel,Questions:questionPanel};
+  const show=name=>{tab=name;panel.replaceChildren(...views[name](u));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===name))};
+  Object.keys(views).forEach(n=>{const b=el('button','',n);b.setAttribute('role','tab');b.onclick=()=>show(n);tabs.append(b)});
+  v.append(back(c.id,c.name),el('h1','',u.title),tabs,panel);show(tab);
+ }
+ if(inTg)c?tg.BackButton.show():tg.BackButton.hide();
+ scrollTo(0,0);
+}
+function theme(){root.dataset.theme=(inTg?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+theme();
+const useTg=inTg&&tg.isVersionAtLeast('8.0'),full=$('full');
+full.hidden=!(useTg||(!inTg&&root.requestFullscreen));
+full.onclick=()=>{if(useTg)tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen();else document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()};
+if(inTg){tg.ready();tg.expand();tg.onEvent('themeChanged',theme);
+ tg.BackButton.onClick(()=>{const [c,u]=location.hash.slice(1).split('/');location.hash=u?c:''})}
+addEventListener('hashchange',()=>{tab='Video';render()});
 render();
 });
 </script></body></html>
